@@ -28,7 +28,7 @@ public class Category {
         }
         for (int i = 0; i < products.size(); i++) {
             Product p = products.get(i);
-            System.out.println((i + 1) + ". " + p.getName() + " | 가격: " + p.getPrice() + "원 | 설명: " + p.getDetail() + " | 재고: " + p.getStock() + "개");
+            System.out.println((i + 1) + ". " + p.getName() + " | 가격: " + p.getPrice() + "원");
         }
 
         System.out.println("0. 뒤로가기 (메인 메뉴로 이동)");
@@ -36,7 +36,7 @@ public class Category {
         System.out.print("선택: ");
     }
 
-    public boolean processChoice(int choice) {
+    public boolean productChoice(int choice) {
         if (choice == 0) {
             System.out.println("메인 메뉴로 돌아갑니다.");
             return false;
