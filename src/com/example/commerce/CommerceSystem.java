@@ -8,28 +8,24 @@ public class CommerceSystem {
 
     public CommerceSystem() { //메뉴 추가 하면 리스트에 저장
         final Category electronics = new Category("전자제품");
-        electronics.addProduct(new Product("아이폰", 100000000));
-        electronics.addProduct(new Product("갤럭시", 100000));
+        electronics.addProduct(new Product("아이폰", 100000000,"비쌈", 0));
+        electronics.addProduct(new Product("갤럭시", 100000,"쌈", 2));
 
         final Category clothes = new Category("의류");
-        clothes.addProduct(new Product("신발", 10));
-        clothes.addProduct(new Product("양말", 5));
+        clothes.addProduct(new Product("신발", 20000,"나이키", 0));
+        clothes.addProduct(new Product("양말", 500, "무신사", 1));
 
         final Category food = new Category("음식");
-        food.addProduct(new Product("짜장면", 8000));
-        food.addProduct(new Product("짬뽕", 9000));
+        food.addProduct(new Product("짜장면", 8000,"만리장성",10));
+        food.addProduct(new Product("짬뽕", 9000,"천리장성",2));
 
         menuNames.add(electronics);
         menuNames.add(clothes);
         menuNames.add(food);
     }
 
-    public void printMenu() { //메인 메뉴 리스트 출력
-        System.out.println("==메인 메뉴==");
-        for (int i = 0; i < menuNames.size(); i++) {
-            System.out.println((i + 1) + ": " + menuNames.get(i).getCategoryName());
-        }
-        System.out.print("0: 종료\n===========\n선택: ");
+    public List<Category> getMenuNames() {
+        return menuNames;
     }
 
     public Category getCategory(int menuNum) {
