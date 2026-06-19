@@ -4,8 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Category {
-    private String categoryName;
-    private List<Product> products = new ArrayList<>();
+    private final String categoryName;
+    private final List<Product> products = new ArrayList<>();
 
     public Category(String categoryName) {
         this.categoryName = categoryName;
