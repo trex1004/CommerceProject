@@ -50,14 +50,22 @@ public class CommerceSystem {
     public void categoryMenu(Category selected, View view) {
         boolean inCategory = true;
         while (inCategory) {
-            int productNum = view.categoryMenu(selected); //선택한 카테고리의 품목 출력
+            try {
+                int productNum = view.categoryMenu(selected); //선택한 카테고리의 품목 출력
 
-            if (productNum == 0) {
-                inCategory = false;
-                continue;
+                if (productNum == 0) {
+                    inCategory = false;
+                    continue;
+                }
+                Product p = selected.getProduct(productNum);
+                view.productCart(p);
+
+            } catch (IllegalArgumentException e) {
+                System.out.println("존재하지 않는 상품입니다. 다시 입력해주세요.");
+            } catch (InputMismatchException e) {
+                System.out.println("정수만 입력해주세요.");
+                view.clearBuffer();
             }
-            Product p = selected.getProduct(productNum);
-            view.productCart(p);
         }
     }
 
