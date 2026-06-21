@@ -1,5 +1,6 @@
 package com.example.commerce;
 
+import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Scanner;
 
@@ -16,8 +17,7 @@ public class View {
                 0: 종료
                 ===========
                 """);
-        System.out.print("선택:");
-        return sc.nextInt();
+        return readInt("선택: ");
     }
 
     public int categoryMenu(Category category) {
@@ -32,8 +32,7 @@ public class View {
                 0. 메인메뉴로 이동
                 ===================
                 """);
-        System.out.println("선택:");
-        return sc.nextInt();
+        return readInt("선택:");
     }
 
 
@@ -51,8 +50,7 @@ public class View {
                 0. 메인메뉴로 이동
                 ==============
                 """);
-        System.out.print("선택:");
-        return sc.nextInt();
+        return readInt("선택:");
     }
 
     public Customer addCustomer() {
@@ -65,16 +63,27 @@ public class View {
         System.out.print("이메일:");
         String email = sc.next();
 
-        System.out.print("연락처:");
-        int phoneNum = sc.nextInt();
 
-        System.out.print("자금:");
-        int amount = sc.nextInt();
+        int phoneNum = readInt("연락처:");
+
+        int amount = readInt("자금:");
 
         System.out.print("등급:");
         String rank = sc.next();
 
         return new Customer(name, email, phoneNum, amount, rank);
+    }
+
+    private int readInt(String message) { //정수만 입력하게 만드는 검증 로직
+        while (true) {
+            try {
+                System.out.print(message);
+                return sc.nextInt();
+            } catch (InputMismatchException e) {
+                System.out.println("숫자만 입력해주세요.");
+                sc.nextLine();
+            }
+        }
     }
 
     public void clearBuffer() { //다른 곳에서 호출 할 수 있게 버퍼삭제 로직을 객체화

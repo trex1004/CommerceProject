@@ -1,10 +1,9 @@
 package com.example.commerce;
 
-import java.util.InputMismatchException;
 import java.util.List;
 
 public class CommerceSystem {
-    private final List<Category> menuNames ;
+    private final List<Category> menuNames;
     private final AdminController adminController = new AdminController();
 
     public CommerceSystem(List<Category> menuNames) { //메뉴 추가 하면 리스트에 저장
@@ -43,10 +42,8 @@ public class CommerceSystem {
             } catch (IllegalArgumentException e) { //메뉴판 및 해당 품목 범위초과 입력시 예외처리
                 System.out.println("없는 메뉴 입니다.");
 
-            } catch (InputMismatchException e) { //정수가 아닌 다른 타입을 입력했을때 예외처리
-                System.out.println("정수만 입력하세요.");
-                view.clearBuffer();
             }
+
         }
     }
 
@@ -65,12 +62,10 @@ public class CommerceSystem {
 
             } catch (IllegalArgumentException e) {
                 System.out.println("존재하지 않는 상품입니다. 다시 입력해주세요.");
-            } catch (InputMismatchException e) {
-                System.out.println("정수만 입력해주세요.");
-                view.clearBuffer();
             }
         }
     }
-
-
 }
+
+
+
