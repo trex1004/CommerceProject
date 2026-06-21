@@ -41,6 +41,17 @@ public class View {
 
     }
 
+    public AdminAccount adminLogin() {
+        System.out.println("관리자 모드, 아이디와 비밀번호를 입력하세요.");
+        System.out.print("아이디:");
+        String id = sc.next();
+        System.out.print("비밀번호:");
+        String pw = sc.next();
+
+        return new AdminAccount(id, pw);
+    }
+
+
     public int adminMune() {
         System.out.print("""
                 ===============

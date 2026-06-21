@@ -1,45 +1,46 @@
 package com.example.commerce;
 
 import java.util.InputMismatchException;
-import java.util.Scanner;
 
 public class AdminController {
     private final Admin admin = new Admin();
-    Scanner sc = new Scanner(System.in);
+    private final AdminAccount[] adminAccounts = { //관리자 계정 관리
+            new AdminAccount("trex", "1004"),
+            new AdminAccount("1", "1")
+    };
 
     public void run(View view) {
-        System.out.println("관리자 모드, 아이디와 비밀번호를 입력하세요.");
-        System.out.print("아이디:");
-        String id = sc.next();
-        System.out.print("비밀번호:");
-        String pw = sc.next();
+        AdminAccount inputAccount = view.adminLogin(); //관리자모드 로그인 화면 출력
+        boolean isLoginSuccess = false;
 
-        if (id.equals("trex") && pw.equals("1004")) {
-            System.out.println("로그인 성공");
-        } else {
-            System.out.println("아이디 또는 비밀번호가 일치하지 않습니다.");
+        for (AdminAccount adminAccount : adminAccounts) {
+            if (adminAccount.matches(inputAccount)) {
+                isLoginSuccess = true;
+                break;
+            }
+        }
+        if (!isLoginSuccess) {
+            System.out.println("아이디 또는 비밀번호가 일치 하지않습니다.");
             return;
         }
-
+        System.out.println("로그인 성공");
         boolean inAdmin = true;
         while (inAdmin) {
-            try {
-                int choice = view.adminMune();
 
-                switch (choice) {
-                    case 1 -> admin.printCustomers();
-                    case 2 -> {
-                        Customer newCustomer = view.addCustomer();
-                        admin.addCustomer(newCustomer);
-                    }
-                    case 3 -> System.out.println("삭제");
-                    case 0 -> inAdmin = false;
-                    default -> System.out.println("없는 메뉴입니다. 다시입력");
+            int choice = view.adminMune();
+
+            switch (choice) {
+                case 1 -> admin.printCustomers();
+                case 2 -> {
+                    Customer newCustomer = view.addCustomer();
+                    admin.addCustomer(newCustomer);
                 }
-            } catch (InputMismatchException e) {
-                System.out.println("정수만 입력해주세요.");
-                view.clearBuffer();
+                case 3 -> System.out.println("삭제");
+                case 0 -> inAdmin = false;
+                default -> System.out.println("없는 메뉴입니다. 다시입력");
             }
+
         }
     }
 }
+
