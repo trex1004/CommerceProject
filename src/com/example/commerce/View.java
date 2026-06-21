@@ -12,10 +12,11 @@ public class View {
             System.out.println((i + 1) + ": " + cs.getMenuNames().get(i).getCategoryName());
         }
         System.out.print("""
+                9: 관리자 모드
                 0: 종료
                 ===========
-                선택:
                 """);
+        System.out.print("선택:");
         return sc.nextInt();
     }
 
@@ -30,15 +31,28 @@ public class View {
         System.out.print("""
                 0. 메인메뉴로 이동
                 ===================
-                선택:
                 """);
+        System.out.println("선택:");
         return sc.nextInt();
     }
 
 
     public void productCart(Product p) {
-        System.out.println(p.getName()+" 상품을 장바구니에 추가 하시겠습니까?\n1: 예 |2. 아니오 \n선택: ");
+        System.out.println(p.getName() + " 상품을 장바구니에 추가 하시겠습니까?\n1: 예 |2. 아니오 \n선택: ");
 
+    }
+
+    public int adminMune() {
+        System.out.println("""
+                ===============
+                1. 전체 회원 조회
+                2. 회원 추가
+                3. 회원 삭제
+                0. 메인메뉴로 이동
+                ==============
+                """);
+        System.out.print("선택:");
+        return sc.nextInt();
     }
 
     public void clearBuffer() { //다른 곳에서 호출 할 수 있게 버퍼삭제 로직을 객체화

@@ -7,6 +7,8 @@ import java.util.List;
 public class Main {
     public static void main(String[] args) {
         List<Category> addCategory = new ArrayList<>();
+        CommerceSystem cs = new CommerceSystem(addCategory);
+        View view = new View();
 
         final Category electronics = new Category("전자제품");
         electronics.addProduct(new Product("아이폰", 100000000, "비쌈", 0));
@@ -24,12 +26,8 @@ public class Main {
         addCategory.add(clothes);
         addCategory.add(food);
 
-        CommerceSystem cs = new CommerceSystem(addCategory);
-        View view = new View();
 
         cs.start(view);
-
-
 
 
     }

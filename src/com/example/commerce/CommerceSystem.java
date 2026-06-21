@@ -5,6 +5,7 @@ import java.util.List;
 
 public class CommerceSystem {
     private final List<Category> menuNames ;
+    private final AdminController adminController = new AdminController();
 
     public CommerceSystem(List<Category> menuNames) { //메뉴 추가 하면 리스트에 저장
         this.menuNames = menuNames;
@@ -30,6 +31,8 @@ public class CommerceSystem {
                 int menuNum = view.mainManu(this);
                 if (menuNum == 0) return;
                 if (menuNum == 9) {
+
+                    adminController.run(view);
                     continue;
                 }
                 Category selected = this.getCategory(menuNum);
