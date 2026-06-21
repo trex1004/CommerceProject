@@ -43,7 +43,7 @@ public class View {
     }
 
     public int adminMune() {
-        System.out.println("""
+        System.out.print("""
                 ===============
                 1. 전체 회원 조회
                 2. 회원 추가
@@ -53,6 +53,28 @@ public class View {
                 """);
         System.out.print("선택:");
         return sc.nextInt();
+    }
+
+    public Customer addCustomer() {
+        sc.nextLine();
+        System.out.println("회원 정보를 추가합니다.");
+
+        System.out.print("이름:");
+        String name = sc.next();
+
+        System.out.print("이메일:");
+        String email = sc.next();
+
+        System.out.print("연락처:");
+        int phoneNum = sc.nextInt();
+
+        System.out.print("자금:");
+        int amount = sc.nextInt();
+
+        System.out.print("등급:");
+        String rank = sc.next();
+
+        return new Customer(name, email, phoneNum, amount, rank);
     }
 
     public void clearBuffer() { //다른 곳에서 호출 할 수 있게 버퍼삭제 로직을 객체화

@@ -28,7 +28,10 @@ public class AdminController {
 
                 switch (choice) {
                     case 1 -> admin.printCustomers();
-                    case 2 -> System.out.println("추가");
+                    case 2 -> {
+                        Customer newCustomer = view.addCustomer();
+                        admin.addCustomer(newCustomer);
+                    }
                     case 3 -> System.out.println("삭제");
                     case 0 -> inAdmin = false;
                     default -> System.out.println("없는 메뉴입니다. 다시입력");

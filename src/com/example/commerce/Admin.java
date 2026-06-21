@@ -5,6 +5,7 @@ import java.util.List;
 
 public class Admin {
     private final List<Customer> customers = new ArrayList<>();
+    View view = new View();
 
     public Admin() {
         Customer c1 = new Customer("장준혁", "trexs1004@gmail.com", 01010041004, 500000, "Diamond");
@@ -22,8 +23,14 @@ public class Admin {
         System.out.println("회원목록");
         for (int i = 0; i < customers.size(); i++) {
             Customer c = customers.get(i);
-            System.out.println((i + 1) + ". " + c.getName() + " | 이메일: " + c.getEmail() + "원 | 연락처: " + c.getPhoneNum() + " | 자금: " + c.getAmount() + " 등급: " + c.getRank());
+            System.out.println((i + 1) + ". 이름: " + c.getName() + " | 이메일: " + c.getEmail() + " | 연락처: " + c.getPhoneNum() + " | 자금: " + c.getAmount() + " 등급: " + c.getRank());
         }
+    }
+
+    public void addCustomer(Customer customer) {
+        this.customers.add(customer);
+        System.out.println("추가 완료");
+
     }
 
 
