@@ -1,44 +1,37 @@
 package com.example.commerce;
 
-import java.util.InputMismatchException;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
-        CommerceSystem cs = new CommerceSystem();
+        List<Category> addCategory = new ArrayList<>();
+
+        final Category electronics = new Category("전자제품");
+        electronics.addProduct(new Product("아이폰", 100000000, "비쌈", 0));
+        electronics.addProduct(new Product("갤럭시", 100000, "쌈", 2));
+
+        final Category clothes = new Category("의류");
+        clothes.addProduct(new Product("신발", 20000, "나이키", 0));
+        clothes.addProduct(new Product("양말", 500, "무신사", 1));
+
+        final Category food = new Category("음식");
+        food.addProduct(new Product("짜장면", 8000, "만리장성", 10));
+        food.addProduct(new Product("짬뽕", 9000, "천리장성", 2));
+
+        addCategory.add(electronics);
+        addCategory.add(clothes);
+        addCategory.add(food);
+
+        CommerceSystem cs = new CommerceSystem(addCategory);
         View view = new View();
 
-        boolean running = true;
+        cs.start(view);
 
-        while (running) {
-            try {
-                int menuNum = view.mainManu(cs); //메인메뉴 출력 ,입력
-                if (menuNum == 0) return;
 
-                Category selected = cs.getCategory(menuNum); //입력한 번호로 카테고리 선택
-                boolean inCategory = true;
 
-                while (inCategory) {
-                    int productNum = view.categoryMenu(selected); //선택한 카테고리의 품목 출력
 
-                    if (productNum == 0) {
-                        inCategory = false;
-                        continue;
-                    }
-
-                    Product p = selected.getProduct(productNum);
-                    view.productCart(p);
-                }
-
-            } catch (IllegalArgumentException e) { //메뉴판 및 해당 품목 범위초과 입력시 예외처리
-                System.out.println("없는 메뉴 입니다.");
-
-            } catch (InputMismatchException e) { //정수가 아닌 다른 타입을 입력했을때 예외처리
-                System.out.println("정수만 입력하세요.");
-                view.clearBuffer();
-
-            }
-        }
     }
-
-
 }
+

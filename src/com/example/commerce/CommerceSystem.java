@@ -1,27 +1,13 @@
 package com.example.commerce;
 
-import java.util.ArrayList;
+import java.util.InputMismatchException;
 import java.util.List;
 
 public class CommerceSystem {
-    private final List<Category> menuNames = new ArrayList<>();
+    private final List<Category> menuNames ;
 
-    public CommerceSystem() { //메뉴 추가 하면 리스트에 저장
-        final Category electronics = new Category("전자제품");
-        electronics.addProduct(new Product("아이폰", 100000000,"비쌈", 0));
-        electronics.addProduct(new Product("갤럭시", 100000,"쌈", 2));
-
-        final Category clothes = new Category("의류");
-        clothes.addProduct(new Product("신발", 20000,"나이키", 0));
-        clothes.addProduct(new Product("양말", 500, "무신사", 1));
-
-        final Category food = new Category("음식");
-        food.addProduct(new Product("짜장면", 8000,"만리장성",10));
-        food.addProduct(new Product("짬뽕", 9000,"천리장성",2));
-
-        menuNames.add(electronics);
-        menuNames.add(clothes);
-        menuNames.add(food);
+    public CommerceSystem(List<Category> menuNames) { //메뉴 추가 하면 리스트에 저장
+        this.menuNames = menuNames;
     }
 
     public List<Category> getMenuNames() {
@@ -36,4 +22,44 @@ public class CommerceSystem {
         }
 
     }
+
+    public void start(View view) {
+        boolean running = true;
+        while (running) {
+            try {
+                int menuNum = view.mainManu(this);
+                if (menuNum == 0) return;
+                if (menuNum == 9) {
+                    continue;
+                }
+                Category selected = this.getCategory(menuNum);
+
+                categoryMenu(selected, view);
+
+
+            } catch (IllegalArgumentException e) { //메뉴판 및 해당 품목 범위초과 입력시 예외처리
+                System.out.println("없는 메뉴 입니다.");
+
+            } catch (InputMismatchException e) { //정수가 아닌 다른 타입을 입력했을때 예외처리
+                System.out.println("정수만 입력하세요.");
+                view.clearBuffer();
+            }
+        }
+    }
+
+    public void categoryMenu(Category selected, View view) {
+        boolean inCategory = true;
+        while (inCategory) {
+            int productNum = view.categoryMenu(selected); //선택한 카테고리의 품목 출력
+
+            if (productNum == 0) {
+                inCategory = false;
+                continue;
+            }
+            Product p = selected.getProduct(productNum);
+            view.productCart(p);
+        }
+    }
+
+
 }
