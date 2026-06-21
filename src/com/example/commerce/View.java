@@ -35,18 +35,10 @@ public class View {
         return sc.nextInt();
     }
 
-    public boolean productChoice(int choice) {
-        if (choice == 0) {
-            System.out.println("메인 메뉴로 돌아갑니다.");
-            return false;
-        } else {
-            System.out.println("잘못된 입력입니다. (현재는 0번 뒤로가기만 가능)");
-            return true;
-        }
-    }
+
     public void productCart(Product p) {
         System.out.println(p.getName()+" 상품을 장바구니에 추가 하시겠습니까?\n1: 예 |2. 아니오 \n선택: ");
-        return sc.nextInt();
+
     }
 
     public void clearBuffer() { //다른 곳에서 호출 할 수 있게 버퍼삭제 로직을 객체화
