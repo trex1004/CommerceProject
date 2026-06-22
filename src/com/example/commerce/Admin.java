@@ -4,8 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Admin {
-    private final List<Customer> customers = new ArrayList<>();
-    View view = new View();
+    private final List<Customer> customers = new ArrayList<>(); //기존 고객정보 및 추가 고객을 담을 리스트 생성
 
     public Admin() {
         Customer c1 = new Customer("장준혁", "trexs1004@gmail.com", 01010041004, 500000, "Diamond");
@@ -19,15 +18,11 @@ public class Admin {
         customers.add(c4);
     }
 
-    public void printCustomers() {
-        System.out.println("회원목록");
-        for (int i = 0; i < customers.size(); i++) {
-            Customer c = customers.get(i);
-            System.out.println((i + 1) + ". 이름: " + c.getName() + " | 이메일: " + c.getEmail() + " | 연락처: " + c.getPhoneNum() + " | 자금: " + c.getAmount() + " 등급: " + c.getRank());
-        }
+    public List<Customer> getCustomers() { //외부에 고객정보를 전달
+        return customers;
     }
 
-    public void addCustomer(Customer customer) {
+    public void addCustomer(Customer customer) { //외부에서 새로운 고객정보 추가하는 메서드
         this.customers.add(customer);
         System.out.println("추가 완료");
 
