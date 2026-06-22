@@ -22,10 +22,18 @@ public class Admin {
         return customers;
     }
 
-    public void addCustomer(Customer customer) { //외부에서 새로운 고객정보 추가하는 메서드
+    public void addCustomer(Customer customer) { //외부에서 새로운 고객정보 추가하드 메서드
         this.customers.add(customer);
         System.out.println("추가 완료");
 
+    }
+    public void removeCustomer(int index) { // 장부에서 정수를 받아 회원을 지우는 메서드
+        if (index <= 0 || index > customers.size()) { //입력한 번호가 등록된 회원 번호를 벗어났는지 검증
+            System.out.println("없는 회원정보입니다.");
+            return; //잘못 입력했으면 메서드 종료
+        }
+        this.customers.remove(index - 1); //검증 후 리스트에서 제거
+        System.out.println("회원 삭제 완료");
     }
 
 

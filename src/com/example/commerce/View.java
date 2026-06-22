@@ -96,6 +96,9 @@ public class View {
 
         return new Customer(name, email, phoneNum, amount, rank); //새로 입력받은 고객정보를 반환
     }
+    public int deleteCustomer() { // 회원 삭제 번호 입력 메서드
+        return readInt("삭제할 회원의 번호를 입력하세요:");
+    }
 
 
     private int readInt(String message) { //정수만 입력하게 만드는 검증 로직

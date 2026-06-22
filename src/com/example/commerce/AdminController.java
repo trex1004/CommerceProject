@@ -38,7 +38,13 @@ public class AdminController {
                     Customer newCustomer = view.addCustomer(); //고객정보 추가로직 입출력 화면(View)
                     admin.addCustomer(newCustomer); //전달받은값 admin객채의 회원정보 추가 로직에 전달 (View -> Admin)
                 }
-                case 3 -> System.out.println("삭제");
+                case 3 -> {
+                    List<Customer> customers = admin.getCustomers(); //등록된 회원정보 조회
+                    view.printCustomers(customers); //조회한 정보 출력
+                    int deleteCustomerNum = view.deleteCustomer(); // 삭제할 회원정보(번호) 입력
+                    admin.removeCustomer(deleteCustomerNum); //넘겨받은 번호 삭제 메서드에 전달
+
+                }
                 case 0 -> inAdmin = false; //반복문 탈출
                 default -> System.out.println("없는 메뉴입니다. 다시입력");
             }
